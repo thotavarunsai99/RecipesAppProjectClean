@@ -11,7 +11,7 @@
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
-		0F2A87812F53CE7400F1175B /* Exceptions for "RecipesAppProjectClean" folder in "RecipesAppProjectClean" target */ = {
+		0F2A87B42F53CF0300F1175B /* Exceptions for "Application" folder in "RecipesAppProjectClean" target */ = {
 			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
 			membershipExceptions = (
 				Info.plist,
@@ -23,10 +23,30 @@
 /* Begin PBXFileSystemSynchronizedRootGroup section */
 		0F2A87712F53CE7200F1175B /* RecipesAppProjectClean */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
-			exceptions = (
-				0F2A87812F53CE7400F1175B /* Exceptions for "RecipesAppProjectClean" folder in "RecipesAppProjectClean" target */,
-			);
 			path = RecipesAppProjectClean;
+			sourceTree = "<group>";
+		};
+		0F2A878B2F53CEBA00F1175B /* Storyboards */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = Storyboards;
+			sourceTree = "<group>";
+		};
+		0F2A878F2F53CEBA00F1175B /* Resources */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		0F2A87A82F53CEBA00F1175B /* Modules */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = Modules;
+			sourceTree = "<group>";
+		};
+		0F2A87B32F53CEF300F1175B /* Application */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				0F2A87B42F53CF0300F1175B /* Exceptions for "Application" folder in "RecipesAppProjectClean" target */,
+			);
+			path = Application;
 			sourceTree = "<group>";
 		};
 /* End PBXFileSystemSynchronizedRootGroup section */
@@ -46,6 +66,10 @@
 			isa = PBXGroup;
 			children = (
 				0F2A87712F53CE7200F1175B /* RecipesAppProjectClean */,
+				0F2A87B32F53CEF300F1175B /* Application */,
+				0F2A878B2F53CEBA00F1175B /* Storyboards */,
+				0F2A878F2F53CEBA00F1175B /* Resources */,
+				0F2A87A82F53CEBA00F1175B /* Modules */,
 				0F2A87702F53CE7200F1175B /* Products */,
 			);
 			sourceTree = "<group>";
@@ -75,6 +99,10 @@
 			);
 			fileSystemSynchronizedGroups = (
 				0F2A87712F53CE7200F1175B /* RecipesAppProjectClean */,
+				0F2A878B2F53CEBA00F1175B /* Storyboards */,
+				0F2A878F2F53CEBA00F1175B /* Resources */,
+				0F2A87A82F53CEBA00F1175B /* Modules */,
+				0F2A87B32F53CEF300F1175B /* Application */,
 			);
 			name = RecipesAppProjectClean;
 			packageProductDependencies = (
@@ -147,7 +175,7 @@
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = M4777YU9CU;
 				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_FILE = RecipesAppProjectClean/Info.plist;
+				INFOPLIST_FILE = Application/Info.plist;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchStoryboardName = LaunchScreen;
 				INFOPLIST_KEY_UIMainStoryboardFile = Main;
@@ -179,7 +207,7 @@
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = M4777YU9CU;
 				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_FILE = RecipesAppProjectClean/Info.plist;
+				INFOPLIST_FILE = Application/Info.plist;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchStoryboardName = LaunchScreen;
 				INFOPLIST_KEY_UIMainStoryboardFile = Main;
