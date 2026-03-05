@@ -9,68 +9,6 @@
         <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
     </dependencies>
     <scenes>
-        <!--Home View Controller-->
-        <scene sceneID="tne-QT-ifu">
-            <objects>
-                <viewController id="BYZ-38-t0r" customClass="HomeViewController" customModule="RecipesAppProjectClean" customModuleProvider="target" sceneMemberID="viewController">
-                    <view key="view" contentMode="scaleToFill" id="8bC-Xf-vdC">
-                        <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
-                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
-                        <subviews>
-                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="LxT-RJ-kaf">
-                                <rect key="frame" x="40" y="212" width="313" height="52"/>
-                                <constraints>
-                                    <constraint firstAttribute="height" relation="greaterThanOrEqual" constant="52" id="9A2-C6-xWG"/>
-                                </constraints>
-                                <state key="normal" title="Button"/>
-                                <buttonConfiguration key="configuration" style="plain" title="Recipes List">
-                                    <backgroundConfiguration key="background" cornerRadius="12">
-                                        <color key="backgroundColor" systemColor="systemBlueColor"/>
-                                    </backgroundConfiguration>
-                                    <color key="baseForegroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
-                                </buttonConfiguration>
-                                <connections>
-                                    <action selector="didTapList:" destination="BYZ-38-t0r" eventType="touchUpInside" id="tui-Iv-BXo"/>
-                                </connections>
-                            </button>
-                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="6A0-Qx-svC">
-                                <rect key="frame" x="40" y="284" width="313" height="52"/>
-                                <constraints>
-                                    <constraint firstAttribute="height" relation="greaterThanOrEqual" constant="52" id="W4x-zn-0Iv"/>
-                                </constraints>
-                                <state key="normal" title="Button"/>
-                                <buttonConfiguration key="configuration" style="plain" title="Recipes Grid">
-                                    <backgroundConfiguration key="background" cornerRadius="12">
-                                        <color key="backgroundColor" systemColor="systemBlueColor"/>
-                                    </backgroundConfiguration>
-                                    <color key="baseForegroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
-                                </buttonConfiguration>
-                                <connections>
-                                    <action selector="didTapGrid:" destination="BYZ-38-t0r" eventType="touchUpInside" id="H8A-76-EJs"/>
-                                </connections>
-                            </button>
-                        </subviews>
-                        <viewLayoutGuide key="safeArea" id="6Tk-OE-BBY"/>
-                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
-                        <constraints>
-                            <constraint firstItem="6Tk-OE-BBY" firstAttribute="trailing" secondItem="LxT-RJ-kaf" secondAttribute="trailing" constant="40" id="BNW-3P-odg"/>
-                            <constraint firstItem="6Tk-OE-BBY" firstAttribute="trailing" secondItem="6A0-Qx-svC" secondAttribute="trailing" constant="40" id="OcW-8g-Pzm"/>
-                            <constraint firstItem="6A0-Qx-svC" firstAttribute="leading" secondItem="6Tk-OE-BBY" secondAttribute="leading" constant="40" id="QDx-3i-syS"/>
-                            <constraint firstItem="LxT-RJ-kaf" firstAttribute="leading" secondItem="6Tk-OE-BBY" secondAttribute="leading" constant="40" id="dhK-fF-dX7"/>
-                            <constraint firstItem="6A0-Qx-svC" firstAttribute="top" secondItem="LxT-RJ-kaf" secondAttribute="bottom" constant="20" id="elr-bX-jyX"/>
-                            <constraint firstItem="LxT-RJ-kaf" firstAttribute="top" secondItem="6Tk-OE-BBY" secondAttribute="top" constant="40" id="kSR-cz-SZ9"/>
-                        </constraints>
-                    </view>
-                    <navigationItem key="navigationItem" id="LSt-I3-RHj"/>
-                    <connections>
-                        <segue destination="ONJ-mE-mpV" kind="show" identifier="showGrid" id="6hU-cX-HBL"/>
-                        <segue destination="KXe-2k-jaV" kind="show" identifier="showList" id="9cp-jc-r3g"/>
-                    </connections>
-                </viewController>
-                <placeholder placeholderIdentifier="IBFirstResponder" id="dkx-z0-nzr" sceneMemberID="firstResponder"/>
-            </objects>
-            <point key="canvasLocation" x="2509" y="124"/>
-        </scene>
         <!--Recipe List View Controller-->
         <scene sceneID="ZXw-B4-Gcj">
             <objects>
@@ -84,7 +22,7 @@
                                 <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
                                 <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                                 <prototypes>
-                                    <tableViewCell clipsSubviews="YES" contentMode="scaleToFill" insetsLayoutMarginsFromSafeArea="NO" selectionStyle="blue" hidesAccessoryWhenEditing="NO" indentationLevel="1" indentationWidth="0.0" reuseIdentifier="RecipeCell" textLabel="SdP-cb-Any" detailTextLabel="5El-vm-9wc" style="IBUITableViewCellStyleSubtitle" id="rG5-Vy-Cfd">
+                                    <tableViewCell clipsSubviews="YES" contentMode="scaleToFill" insetsLayoutMarginsFromSafeArea="NO" selectionStyle="blue" hidesAccessoryWhenEditing="NO" indentationLevel="1" indentationWidth="0.0" reuseIdentifier="RecipeCell" textLabel="SdP-cb-Any" detailTextLabel="5El-vm-9wc" style="IBUITableViewCellStyleSubtitle" id="rG5-Vy-Cfd" customClass="RecipeListTableViewCell" customModule="RecipesAppProjectClean" customModuleProvider="target">
                                         <rect key="frame" x="0.0" y="50.333333969116211" width="393" height="52"/>
                                         <autoresizingMask key="autoresizingMask"/>
                                         <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" insetsLayoutMarginsFromSafeArea="NO" tableViewCell="rG5-Vy-Cfd" id="8kD-2b-NtZ">
@@ -125,56 +63,6 @@
                 <placeholder placeholderIdentifier="IBFirstResponder" id="5qU-lw-Q3A" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
             </objects>
             <point key="canvasLocation" x="3705" y="323"/>
-        </scene>
-        <!--Recipe Grid View Controller-->
-        <scene sceneID="MuB-5E-d3P">
-            <objects>
-                <viewController id="ONJ-mE-mpV" customClass="RecipeGridViewController" customModule="RecipesAppProjectClean" customModuleProvider="target" sceneMemberID="viewController">
-                    <view key="view" contentMode="scaleToFill" id="NOL-Zb-tQZ">
-                        <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
-                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
-                        <subviews>
-                            <collectionView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" dataMode="prototypes" translatesAutoresizingMaskIntoConstraints="NO" id="7PV-Pm-L9c">
-                                <rect key="frame" x="0.0" y="172" width="393" height="612"/>
-                                <color key="backgroundColor" systemColor="systemBackgroundColor"/>
-                                <collectionViewFlowLayout key="collectionViewLayout" automaticEstimatedItemSize="YES" minimumLineSpacing="10" minimumInteritemSpacing="10" id="czt-Ck-vYK">
-                                    <size key="itemSize" width="128" height="128"/>
-                                    <size key="headerReferenceSize" width="0.0" height="0.0"/>
-                                    <size key="footerReferenceSize" width="0.0" height="0.0"/>
-                                    <inset key="sectionInset" minX="0.0" minY="0.0" maxX="0.0" maxY="0.0"/>
-                                </collectionViewFlowLayout>
-                                <cells>
-                                    <collectionViewCell opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" reuseIdentifier="RecipeGridCell" id="hcP-bB-HBb">
-                                        <rect key="frame" x="0.0" y="0.0" width="127.99999999999997" height="128"/>
-                                        <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
-                                        <collectionViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" insetsLayoutMarginsFromSafeArea="NO" id="gYz-ib-ytV">
-                                            <rect key="frame" x="0.0" y="0.0" width="127.99999999999997" height="128"/>
-                                            <autoresizingMask key="autoresizingMask"/>
-                                        </collectionViewCellContentView>
-                                        <connections>
-                                            <segue destination="DcP-Qb-dyb" kind="show" identifier="ShowDetailFromGrid" id="kPU-pE-8d3"/>
-                                        </connections>
-                                    </collectionViewCell>
-                                </cells>
-                            </collectionView>
-                        </subviews>
-                        <viewLayoutGuide key="safeArea" id="NUq-BU-jLd"/>
-                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
-                        <constraints>
-                            <constraint firstItem="NUq-BU-jLd" firstAttribute="bottom" secondItem="7PV-Pm-L9c" secondAttribute="bottom" id="NdB-Cb-m2j"/>
-                            <constraint firstItem="NUq-BU-jLd" firstAttribute="trailing" secondItem="7PV-Pm-L9c" secondAttribute="trailing" id="TLL-ei-b2c"/>
-                            <constraint firstItem="7PV-Pm-L9c" firstAttribute="leading" secondItem="NUq-BU-jLd" secondAttribute="leading" id="YnF-zH-Z42"/>
-                            <constraint firstItem="7PV-Pm-L9c" firstAttribute="top" secondItem="NUq-BU-jLd" secondAttribute="top" id="xmk-Ji-BSl"/>
-                        </constraints>
-                    </view>
-                    <navigationItem key="navigationItem" id="HFO-hT-vI3"/>
-                    <connections>
-                        <outlet property="collectionView" destination="7PV-Pm-L9c" id="ccE-N0-44b"/>
-                    </connections>
-                </viewController>
-                <placeholder placeholderIdentifier="IBFirstResponder" id="Rbg-1f-A9m" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
-            </objects>
-            <point key="canvasLocation" x="3705" y="-466"/>
         </scene>
         <!--Recipe Detail View Controller-->
         <scene sceneID="6HD-xa-eeC">
@@ -282,7 +170,7 @@
                     </navigationBar>
                     <nil name="viewControllers"/>
                     <connections>
-                        <segue destination="BYZ-38-t0r" kind="relationship" relationship="rootViewController" id="qao-UX-ihX"/>
+                        <segue destination="KXe-2k-jaV" kind="relationship" relationship="rootViewController" id="qao-UX-ihX"/>
                     </connections>
                 </navigationController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="GIo-OF-IrK" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>

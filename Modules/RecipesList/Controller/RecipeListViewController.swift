@@ -13,25 +13,37 @@ final class RecipeListViewController: UIViewController {
 
     private var recipes: [Recipe] = []
     private let imageCache = NSCache<NSString, UIImage>()
+    private let filteredTitles = ["ALL", "TRENDING", "NEW", "POPULAR"]
 
     override func viewDidLoad() {
         super.viewDidLoad()
 
-        title = "Recipes"
         recipes = RecipeStore.loadRecipes()
 
+        view.backgroundColor = UIColor(white: 0.92, alpha: 1)
+        tableView.backgroundColor = UIColor(white: 0.92, alpha: 1)
+        tableView.separatorStyle = .none
+        tableView.rowHeight = 240
+        tableView.estimatedRowHeight = 240
         tableView.dataSource = self
         tableView.delegate = self
+        tableView.tableHeaderView = buildFeedHeader()
         tableView.reloadData()
     }
 
     override func viewWillAppear(_ animated: Bool) {
         super.viewWillAppear(animated)
+        navigationController?.setNavigationBarHidden(true, animated: animated)
         // Keep default selection highlight during push transition, then clear it
         // when returning from detail.
         if let selected = tableView.indexPathForSelectedRow {
             tableView.deselectRow(at: selected, animated: true)
         }
+    }
+
+    override func viewWillDisappear(_ animated: Bool) {
+        super.viewWillDisappear(animated)
+        navigationController?.setNavigationBarHidden(false, animated: animated)
     }
 
     override func prepare(for segue: UIStoryboardSegue, sender: Any?) {
@@ -78,8 +90,84 @@ final class RecipeListViewController: UIViewController {
             selectedRecipe = nil
         }
 
-        guard let vc = detailVC, let recipe = selectedRecipe else { return }
-        vc.recipe = recipe
+        guard let detailViewController = detailVC, let recipe = selectedRecipe else { return }
+        detailViewController.recipe = recipe
+    }
+}
+
+private extension RecipeListViewController {
+    func buildFeedHeader() -> UIView {
+        let headerHeight: CGFloat = 132
+        let header = UIView(frame: CGRect(x: 0, y: 0, width: view.bounds.width, height: headerHeight))
+        header.backgroundColor = UIColor(white: 0.92, alpha: 1)
+
+        let topBar = UIView(frame: CGRect(x: 0, y: 0, width: header.bounds.width, height: 76))
+        topBar.backgroundColor = UIColor(red: 1, green: 0.32, blue: 0.32, alpha: 1)
+
+        let titleLabel = UILabel(frame: CGRect(x: 90, y: 24, width: header.bounds.width - 180, height: 40))
+        titleLabel.text = "Delicious"
+        titleLabel.textColor = .white
+        titleLabel.font = .systemFont(ofSize: 44, weight: .regular)
+        titleLabel.textAlignment = .center
+        titleLabel.adjustsFontSizeToFitWidth = true
+        titleLabel.minimumScaleFactor = 0.5
+
+        let menuButton = UIButton(type: .system)
+        menuButton.frame = CGRect(x: 12, y: 22, width: 36, height: 36)
+        menuButton.setImage(UIImage(systemName: "line.3.horizontal"), for: .normal)
+        menuButton.tintColor = .white
+
+        let searchButton = UIButton(type: .system)
+        searchButton.frame = CGRect(x: header.bounds.width - 48, y: 22, width: 36, height: 36)
+        searchButton.autoresizingMask = [.flexibleLeftMargin]
+        searchButton.setImage(UIImage(systemName: "magnifyingglass"), for: .normal)
+        searchButton.tintColor = .white
+
+        topBar.addSubview(menuButton)
+        topBar.addSubview(titleLabel)
+        topBar.addSubview(searchButton)
+
+        let chipScroll = UIScrollView(frame: CGRect(x: 0, y: 76, width: header.bounds.width, height: 56))
+        chipScroll.showsHorizontalScrollIndicator = false
+        chipScroll.backgroundColor = UIColor(red: 0.2, green: 0.16, blue: 0.18, alpha: 1)
+
+        var chipXPosition: CGFloat = 12
+        for (idx, title) in filteredTitles.enumerated() {
+            let chip = makeChip(title: title, isSelected: idx == 0)
+            chip.frame = CGRect(x: chipXPosition, y: 10, width: chip.frame.width, height: 36)
+            chipScroll.addSubview(chip)
+            chipXPosition += chip.frame.width + 10
+        }
+        chipScroll.contentSize = CGSize(width: chipXPosition + 12, height: 56)
+
+        header.addSubview(topBar)
+        header.addSubview(chipScroll)
+
+        return header
+    }
+
+    func makeChip(title: String, isSelected: Bool) -> UIButton {
+        let button = UIButton(type: .system)
+
+        if #available(iOS 15.0, *) {
+            var config = UIButton.Configuration.plain()
+            config.title = title
+            config.baseForegroundColor = .white
+            config.contentInsets = NSDirectionalEdgeInsets(top: 8, leading: 20, bottom: 8, trailing: 20)
+            button.configuration = config
+        } else {
+            button.setTitle(title, for: .normal)
+            button.setTitleColor(.white, for: .normal)
+            button.contentEdgeInsets = UIEdgeInsets(top: 8, left: 20, bottom: 8, right: 20)
+        }
+
+        button.titleLabel?.font = .systemFont(ofSize: 16, weight: .medium)
+        button.backgroundColor = isSelected
+            ? UIColor(red: 1, green: 0.32, blue: 0.32, alpha: 1)
+            : UIColor(red: 0.35, green: 0.31, blue: 0.33, alpha: 1)
+        button.layer.cornerRadius = 18
+        button.sizeToFit()
+        return button
     }
 }
 
@@ -91,26 +179,19 @@ extension RecipeListViewController: UITableViewDataSource {
     }
 
     func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
+        let recipe = recipes[indexPath.row]
 
         let cell = tableView.dequeueReusableCell(withIdentifier: "RecipeCell", for: indexPath)
-
-        let recipe = recipes[indexPath.row]
-        cell.textLabel?.text = recipe.name
-        cell.detailTextLabel?.text = "\(recipe.cuisine) • ⭐️ \(recipe.rating)"
-        cell.accessoryType = .disclosureIndicator
-        cell.imageView?.image = nil
-
-        // Change record
-        // Author: Jack Wulanbatu, Varun Thota
-        // Date: 2026-03-02
-        //
-        // Rendering issue:
-        // The list only showed text and did not render recipe images.
-        //
-        // Fix:
-        // Load each recipe image URL asynchronously, cache it in-memory, and then
-        // apply it to the matching visible cell to avoid reuse-related wrong images.
-        loadImage(for: recipe, at: indexPath)
+        if let recipeCell = cell as? RecipeListTableViewCell {
+            recipeCell.configure(with: recipe)
+            recipeCell.setRecipeImage(nil)
+            loadImage(for: recipe, into: recipeCell)
+        } else {
+            // Fallback for misconfigured storyboard cells.
+            cell.textLabel?.text = recipe.name
+            cell.detailTextLabel?.text = "\(recipe.cuisine) • ⭐️ \(recipe.rating)"
+            cell.accessoryType = .disclosureIndicator
+        }
 
         return cell
     }
@@ -135,12 +216,11 @@ extension RecipeListViewController: UITableViewDelegate {
 
 // MARK: - Image Loading
 private extension RecipeListViewController {
-    func loadImage(for recipe: Recipe, at indexPath: IndexPath) {
+    func loadImage(for recipe: Recipe, into cell: RecipeListTableViewCell) {
         let key = recipe.image as NSString
 
         if let cachedImage = imageCache.object(forKey: key) {
-            tableView.cellForRow(at: indexPath)?.imageView?.image = cachedImage
-            tableView.cellForRow(at: indexPath)?.setNeedsLayout()
+            cell.setRecipeImage(cachedImage)
             return
         }
 
@@ -156,14 +236,10 @@ private extension RecipeListViewController {
             self.imageCache.setObject(image, forKey: key)
 
             DispatchQueue.main.async {
-                guard
-                    indexPath.row < self.recipes.count,
-                    self.recipes[indexPath.row].id == recipe.id,
-                    let visibleCell = self.tableView.cellForRow(at: indexPath)
-                else { return }
-
-                visibleCell.imageView?.image = image
-                visibleCell.setNeedsLayout()
+                // Only apply if this cell is still representing the same recipe.
+                if cell.representedRecipeID == recipe.id {
+                    cell.setRecipeImage(image)
+                }
             }
         }.resume()
     }
